@@ -8,4 +8,6 @@ RUN chmod +x mvnw
 
 RUN ./mvnw clean package -DskipTests
 
-CMD ["java", "-jar", "target/travel-tourism-web-0.0.1-SNAPSHOT.jar"]
+EXPOSE 10000
+
+CMD ["sh", "-c", "java -jar target/*.jar"]
