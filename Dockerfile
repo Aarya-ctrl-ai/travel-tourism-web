@@ -6,7 +6,7 @@ COPY . .
 
 RUN chmod +x mvnw
 
-RUN ./mvnw  -B clean package -DskipTests
+RUN ./mvnw  -B -e -X clean package -DskipTests
 
 EXPOSE 10000
 
