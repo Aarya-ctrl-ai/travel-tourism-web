@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Travel Asia</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #173b57;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .profile-card {
+            background: white;
+            max-width: 450px;
+            margin: 45px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 {
+            color: #173b57;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+
+        .detail strong {
+            color: #173b57;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 25px;
+            color: #173b57;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Profile</h1>
+    <p>Your account information</p>
+</header>
+
+<div class="profile-card">
+    <h2>Profile Details</h2>
+
+    <div class="detail">
+        <strong>Full Name:</strong>
+        <span th:text="${user.fullName}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Email:</strong>
+        <span th:text="${user.email}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Username:</strong>
+        <span th:text="${user.username}"></span>
+    </div>
+</div>
+
+<a class="back" href="/dashboard">← Back to Dashboard</a>
+
+</body>
+</html>

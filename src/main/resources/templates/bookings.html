@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Travel Asia</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #173b57;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .booking {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .booking h2 {
+            color: #173b57;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 25px;
+            color: #173b57;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Bookings</h1>
+    <p>View your travel booking details</p>
+</header>
+
+
+
+<div class="container">
+
+    <div th:if="${#lists.isEmpty(bookings)}">
+        <h2>No Bookings Yet!</h2>
+        <p>You have not booked any trips yet.</p>
+    </div>
+
+    <div class="booking" th:each="booking : ${bookings}">
+        <h2 th:text="${booking.destination}">Destination</h2>
+
+        <p>
+            Package:
+            <span th:text="${booking.packageName}"></span>
+        </p>
+
+        <p>
+            Number of Persons:
+            <span th:text="${booking.persons}"></span>
+        </p>
+
+        <p>
+            Booking Date:
+            <span th:text="${booking.bookingDate}"></span>
+        </p>
+
+        <p class="status">
+            Status:
+            <span th:text="${booking.status}"></span>
+        </p>
+    </div>
+
+</div>
+
+
+<a class="back" href="/dashboard">← Back to Dashboard</a>
+
+</body>
+</html>

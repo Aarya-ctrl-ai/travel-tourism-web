@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel & Tourism Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f6f8;
+        }
+
+        header {
+            background: #123b56;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 23px;
+        }
+
+        .logout {
+            background: #087e8b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .welcome h1 {
+            color: #123b56;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #087e8b;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Travel & Tourism</h2>
+        <a class="logout" href="/logout">Logout</a>
+    </header>
+
+    <section class="welcome">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>Explore the world and plan your next journey.</p>
+    </section>
+
+    <div class="container">
+
+        <a href="/packages" style="text-decoration:none;">
+    <div class="card">
+        <h3>Travel Packages</h3>
+        <p>Explore exciting travel packages.</p>
+    </div>
+</a>
+
+        <a href="/profile" style="text-decoration:none;">
+    <div class="card">
+        <h3>My Profile</h3>
+        <p>View your personal account details.</p>
+    </div>
+</a>
+
+       <a href="/hotels" style="text-decoration:none;">
+    <div class="card">
+        <h3>Hotels</h3>
+        <p>Explore comfortable hotels for your trip.</p>
+    </div>
+</a>
+       <a href="/destinations" style="text-decoration:none;">
+    <div class="card">
+        <h3>Destinations</h3>
+        <p>Discover beautiful travel destinations.</p>
+    </div>
+</a>
+
+        <a href="/bookings" style="text-decoration:none;">
+    <div class="card">
+        <h3>My Bookings</h3>
+        <p>View your travel booking details.</p>
+    </div>
+</a>
+
+       <a href="/about" style="text-decoration:none;">
+    <div class="card">
+        <h3>About Us</h3>
+        <p>Learn more about Travel Asia.</p>
+    </div>
+</a>
+
+    </div>
+
+</body>
+</html>

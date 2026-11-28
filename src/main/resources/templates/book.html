@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - Travel Asia</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #173b57;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .booking-form {
+            background: white;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173b57;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #173b57;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #245777;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #173b57;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Travel Asia</h1>
+    <p>Book Your Next Adventure</p>
+</header>
+
+<div class="booking-form">
+
+    <h2>Book Your Trip</h2>
+
+    <form action="/create-booking" method="POST">
+
+       <label>Select Destination</label>
+<select name="destination" required>
+    <option value="">Choose Destination</option>
+    <option value="Goa" th:selected="${selectedDestination == 'Goa'}">Goa</option>
+    <option value="Manali" th:selected="${selectedDestination == 'Manali'}">Manali</option>
+    <option value="Jaipur" th:selected="${selectedDestination == 'Jaipur'}">Jaipur</option>
+    <option value="Kerala" th:selected="${selectedDestination == 'Kerala'}">Kerala</option>
+</select>
+        
+
+        <label>Select Package</label>
+<select name="packageName" required>
+    <option value="">Choose Package</option>
+    <option value="Gold Package" th:selected="${selectedPackage == 'Gold Package'}">Gold Package</option>
+    <option value="Silver Package" th:selected="${selectedPackage == 'Silver Package'}">Silver Package</option>
+    <option value="Bronze Package" th:selected="${selectedPackage == 'Bronze Package'}">Bronze Package</option>
+</select>
+
+        <label>Number of Persons</label>
+        <input type="number" name="persons"
+               min="1" max="10" required>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+    <a class="back" href="/dashboard">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
